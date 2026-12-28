@@ -274,8 +274,11 @@
       <div class="row justify-content-center">
         <div class="col-lg-8">
           <div class="menu-card p-4 p-md-5">
-            <!-- Connect this form to your form service (Formspree, Netlify Forms, etc.) by setting action="" below. -->
-            <form id="rentalForm" action="" method="post" class="row g-3">
+            <!-- This form is emailed to info@sweetpalmcafe.com by FormSubmit (formsubmit.co). -->
+            <form id="rentalForm" action="https://formsubmit.co/info@sweetpalmcafe.com" method="post" class="row g-3">
+              <input type="hidden" name="_subject" value="New event space request from the website">
+              <input type="hidden" name="_template" value="table">
+              <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
               <div class="col-md-6">
                 <label class="form-label fw-bold" for="rf-name">Name*</label>
                 <input class="form-control" id="rf-name" name="name" type="text" required>
@@ -308,8 +311,7 @@
                 <button class="btn btn-coral" type="submit">Submit</button>
               </div>
             </form>
-            <!-- Show this after a successful submission: -->
-            <p class="mt-3 mb-0 fw-bold d-none" id="rentalThanks">Thanks for submitting!</p>
+            <p class="mt-3 mb-0 fw-bold text-center" id="formThanks" role="status" hidden>Thanks! Your event request was sent. We'll get back to you soon.</p>
           </div>
         </div>
       </div>
@@ -571,6 +573,20 @@
       function fit(){document.documentElement.style.setProperty('--header-h',h.offsetHeight+'px');}
       fit(); window.addEventListener('resize',fit); window.addEventListener('load',fit);
       window.addEventListener('scroll',function(){h.classList.toggle('scrolled',window.scrollY>4);},{passive:true});
+    })();
+  </script>
+  <script>
+    // After FormSubmit sends the form, bring the visitor back to this page and show the thank-you message.
+    (function(){
+      var form=document.getElementById('rentalForm'),thanks=document.getElementById('formThanks');
+      var next=document.createElement('input');
+      next.type='hidden'; next.name='_next'; next.value=location.origin+location.pathname+'?sent=1';
+      form.appendChild(next);
+      if(new URLSearchParams(location.search).get('sent')==='1'){
+        form.hidden=true; form.classList.add('d-none'); thanks.hidden=false;
+        window.addEventListener('load',function(){thanks.scrollIntoView({block:'center'});});
+        history.replaceState(null,'',location.pathname);
+      }
     })();
   </script>
 </body>
