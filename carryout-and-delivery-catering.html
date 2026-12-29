@@ -217,6 +217,19 @@
     /* Forms */
     .form-control{border-radius:.5rem;padding:.75rem 1rem;border-color:#D9D9D9;}
     .form-control:focus{border-color:var(--coral);box-shadow:0 0 0 .2rem rgba(232,115,90,.18);}
+
+    /* Photos 30% smaller */
+    .hero-img{width:70%;margin:0 auto;min-height:308px;}
+    .promo .ph,.catering .ph{width:70%;margin:0 auto;min-height:196px;}
+    @media (max-width:767.98px){ .hero-img{min-height:196px;} }
+    @media (min-width:768px){
+      .promo .ph,.catering .ph{align-self:center;}
+      .promo-green .ph{min-height:294px;}
+      .promo-coral .ph{min-height:382px;}
+      .catering .ph{min-height:393px;}
+      .promo .col-md-6.ph,.catering .col-md-6.ph{width:35%;margin:0 7.5%;}
+      .promo .col-md-5.ph{width:29.1667%;margin:0 6.25%;}
+    }
   </style>
 </head>
 <body>
