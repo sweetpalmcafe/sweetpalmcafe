@@ -261,8 +261,11 @@
         <h1>Enjoy A <em>FREE Drink</em> on Us</h1>
       </div>
       <div class="offer-form mx-auto mt-4">
-        <!-- Rewards Form: connect it to your form service (Formspree, Netlify Forms, etc.) by setting action="" below. -->
-        <form id="rewardsForm" action="" method="post" class="row g-3" aria-label="Rewards Form">
+        <!-- This form is emailed to info@sweetpalmcafe.com by FormSubmit (formsubmit.co). -->
+        <form id="rewardsForm" action="https://formsubmit.co/info@sweetpalmcafe.com" method="post" class="row g-3" aria-label="Rewards Form">
+          <input type="hidden" name="_subject" value="New free drink signup from the website">
+          <input type="hidden" name="_template" value="table">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="col-sm-6">
             <label class="form-label fw-bold" for="rw-first">First name*</label>
             <input class="form-control" id="rw-first" name="first_name" type="text" autocomplete="given-name" required>
@@ -283,6 +286,7 @@
             <button class="btn btn-coral" type="submit">Submit</button>
           </div>
         </form>
+        <p class="mt-3 mb-0 fw-bold text-center" id="formThanks" role="status" hidden>Thanks! Your signup was sent.</p>
       </div>
       <div class="text-center mt-4">
         <a class="btn btn-outline-palm" href="/">Home</a>
@@ -357,6 +361,20 @@
       function fit(){document.documentElement.style.setProperty('--header-h',h.offsetHeight+'px');}
       fit(); window.addEventListener('resize',fit); window.addEventListener('load',fit);
       window.addEventListener('scroll',function(){h.classList.toggle('scrolled',window.scrollY>4);},{passive:true});
+    })();
+  </script>
+  <script>
+    // After FormSubmit sends the form, bring the visitor back to this page and show the thank-you message.
+    (function(){
+      var form=document.getElementById('rewardsForm'),thanks=document.getElementById('formThanks');
+      var next=document.createElement('input');
+      next.type='hidden'; next.name='_next'; next.value=location.origin+location.pathname+'?sent=1';
+      form.appendChild(next);
+      if(new URLSearchParams(location.search).get('sent')==='1'){
+        form.hidden=true; form.classList.add('d-none'); thanks.hidden=false;
+        window.addEventListener('load',function(){thanks.scrollIntoView({block:'center'});});
+        history.replaceState(null,'',location.pathname);
+      }
     })();
   </script>
 </body>
